@@ -47,8 +47,11 @@ export default function MemberCard({ member, onOpenTriage }) {
       icon: Wrench,
     };
   } else if (member.displayStatus === 'Snoozed') {
+    const minsLeft = member.snoozed_until
+      ? Math.max(1, Math.ceil((new Date(member.snoozed_until).getTime() - Date.now()) / 60000))
+      : null;
     statusBadge = {
-      label: 'Snoozed',
+      label: minsLeft ? `Snoozed (${minsLeft}m left)` : 'Snoozed',
       bg: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30',
       icon: BellOff,
     };
