@@ -38,6 +38,18 @@ export default function RoomManifest() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [copiedMd, setCopiedMd] = useState(false);
+  const [copiedPublicUrl, setCopiedPublicUrl] = useState(false);
+
+  const handleCopyPublicUrl = async () => {
+    const publicUrl = `${window.location.origin}/room/${room?.id}/manifest`;
+    try {
+      await navigator.clipboard.writeText(publicUrl);
+    } catch {
+      window.prompt('Copy this public manifest link (no lead key):', publicUrl);
+    }
+    setCopiedPublicUrl(true);
+    setTimeout(() => setCopiedPublicUrl(false), 2000);
+  };
 
   const loadData = useCallback(async () => {
     try {
@@ -151,7 +163,16 @@ export default function RoomManifest() {
             <span>Back to Live Monitor</span>
           </Link>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              onClick={handleCopyPublicUrl}
+              className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center space-x-2 shadow-sm min-h-[44px]"
+              title="Copies public manifest link without the private #k= lead key"
+            >
+              {copiedPublicUrl ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-slate-400" />}
+              <span>{copiedPublicUrl ? 'Copied Public Link!' : 'Copy Public Link'}</span>
+            </button>
+
             <button
               onClick={handleCopyMarkdown}
               className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center space-x-2 shadow-sm min-h-[44px]"
