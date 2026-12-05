@@ -256,7 +256,7 @@ export default function RoomManifest() {
               <span className="text-xs text-slate-400 print:text-slate-600 block font-medium">Figma Spec Status</span>
               <div className="text-sm font-bold text-slate-100 print:text-black mt-2 flex items-center space-x-2">
                 <Figma className="w-4 h-4 text-purple-400" />
-                <span>
+                <span title="Linked Figma file is accessible; new versions saved during the sprint window are counted in the table below.">
                   {room?.figma_url
                     ? isFigmaAccessible
                       ? 'Activity Verified'
@@ -264,6 +264,11 @@ export default function RoomManifest() {
                     : 'No Spec Attached'}
                 </span>
               </div>
+              {isFigmaAccessible && (
+                <span className="text-[10px] text-slate-400 print:text-slate-600 block mt-0.5">
+                  File accessible · sprint-window versions below
+                </span>
+              )}
               {room?.figma_url ? (
                 <div className="mt-2 text-xs">
                   {figmaFrameCount !== null && (
