@@ -68,7 +68,7 @@ export default function MemberCard({ member, onOpenTriage }) {
     >
       <div>
         {/* Header: Avatar, Handle, Role, Badges */}
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex flex-col gap-2.5">
           <div className="flex items-center space-x-3 min-w-0">
             <a
               href={`https://github.com/${member.github_handle}`}
@@ -123,10 +123,10 @@ export default function MemberCard({ member, onOpenTriage }) {
           </div>
 
           <span
-            className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-medium border flex-shrink-0 ${statusBadge.bg}`}
+            className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-medium border self-start ${statusBadge.bg}`}
           >
             <StatusIcon className="w-3 h-3 flex-shrink-0" />
-            <span className="truncate max-w-[120px]">{statusBadge.label}</span>
+            <span>{statusBadge.label}</span>
           </span>
         </div>
 
