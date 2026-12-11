@@ -61,12 +61,6 @@ export async function createRoom(payload) {
   });
 }
 
-export async function createDemoRoom() {
-  return await request('/api/demo', {
-    method: 'POST',
-  });
-}
-
 export async function getRoomActivity(roomId, leadKey) {
   return await request(`/api/rooms/${roomId}/activity`, {}, leadKey);
 }

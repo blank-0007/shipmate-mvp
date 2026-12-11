@@ -90,10 +90,11 @@ describe('ShipMate Backend API Unit & Security Tests', () => {
         return new Response(
           JSON.stringify([
             {
-              id: 'test-room-demo',
-              hackathon_name: 'Demo Room',
+              id: 'test-room-real',
+              hackathon_name: 'Real Sprint Room',
+              github_repo_url: 'https://github.com/owner/repo',
               lead_key_hash: realHash,
-              is_demo: true,
+              is_demo: false,
               sprint_start: new Date(Date.now() - 3600000).toISOString(),
             },
           ]),
@@ -111,18 +112,24 @@ describe('ShipMate Backend API Unit & Security Tests', () => {
       if (url.includes('/rest/v1/triage_events?room_id=')) {
         return new Response(JSON.stringify([]), { status: 200 });
       }
+      if (url.includes('api.github.com/graphql')) {
+        return new Response(
+          JSON.stringify({ data: { repository: { refs: { nodes: [] }, pullRequests: { nodes: [] } } } }),
+          { status: 200 }
+        );
+      }
       return new Response('{}', { status: 200 });
     });
 
     try {
-      const reqValidKey = new Request('https://shipmate.test/api/rooms/test-room-demo/activity', {
+      const reqValidKey = new Request('https://shipmate.test/api/rooms/test-room-real/activity', {
         headers: { Authorization: `Bearer ${realKey}` },
       });
       const resValidKey = await handleApiRequest(reqValidKey, mockEnv);
       expect(resValidKey.status).toBe(200);
       const data = await resValidKey.json();
-      expect(data.room.id).toBe('test-room-demo');
-      expect(data.dataFreshness.isDemo).toBe(true);
+      expect(data.room.id).toBe('test-room-real');
+      expect(data.dataFreshness.stale).toBe(false);
     } finally {
       global.fetch = originalFetch;
     }

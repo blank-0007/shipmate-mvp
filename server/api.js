@@ -20,7 +20,6 @@ import {
   sanitizeIdentifier,
 } from './github.js';
 import { parseFigmaFileKey, fetchFigmaActivity } from './figma.js';
-import { createDemoRoom, getDemoSyntheticTelemetry } from './demo.js';
 import { processRoomTelemetry } from '../shared/status.js';
 
 // In-memory cache for upstream telemetry (60s TTL)
@@ -49,14 +48,6 @@ export async function handleApiRequest(request, env) {
   }
 
   try {
-    // -------------------------------------------------------------
-    // POST /api/demo — Create synthetic demo room
-    // -------------------------------------------------------------
-    if (method === 'POST' && path === '/api/demo') {
-      const demo = await createDemoRoom(env);
-      return jsonResponse({ id: demo.room.id, leadKey: demo.leadKey }, 201);
-    }
-
     // -------------------------------------------------------------
     // POST /api/rooms — Create Sprint Room
     // -------------------------------------------------------------
@@ -199,34 +190,6 @@ export async function handleApiRequest(request, env) {
 
       const members = await getMembersByRoomId(env, roomId);
       const triageEvents = await getTriageEventsByRoomId(env, roomId);
-
-      // Handle Demo Room
-      if (room.is_demo) {
-        const demoData = getDemoSyntheticTelemetry(room, members);
-        const telemetry = processRoomTelemetry({
-          room,
-          members,
-          rawCommits: demoData.rawCommits,
-          rawPullRequests: demoData.rawPullRequests,
-          rawReviews: demoData.rawReviews,
-          figmaData: demoData.figmaData,
-        });
-
-        return jsonResponse({
-          room,
-          members: telemetry.members,
-          unattributedCommits: telemetry.unattributedCommits,
-          totalCommits: telemetry.totalCommits,
-          figmaFrameCount: telemetry.figmaFrameCount,
-          isFigmaAccessible: telemetry.isFigmaAccessible,
-          triageEvents,
-          dataFreshness: {
-            fetchedAt: new Date().toISOString(),
-            stale: false,
-            isDemo: true,
-          },
-        });
-      }
 
       // Real Room: upstream GitHub + Figma queries with 60s cache
       const cacheKey = `telemetry_${roomId}`;
