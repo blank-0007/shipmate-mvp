@@ -7,7 +7,6 @@ import {
   Clock,
   Users,
   ArrowRight,
-  Sparkles,
   AlertCircle,
   Shield,
   Copy,
@@ -98,7 +97,7 @@ export default function CreateRoom() {
   };
 
   const leadUrl = createdRoomInfo ? getLeadUrl(createdRoomInfo.id, createdRoomInfo.leadKey) : '';
-  const teamNotice = `Hey team! I set up ShipMate for our hackathon repository (${githubRepoUrl || 'the repo'}). It passively tracks commits, PRs, reviews, and Figma activity to prevent submission blindspots. Inactivity alerts are private to me as the lead — nothing is posted publicly. Let's ship! 🚢`;
+  const teamNotice = `Hey team! I set up ShipMate for our hackathon repository (${githubRepoUrl || 'the repo'}). It passively tracks commits, PRs, reviews, and Figma activity to prevent submission blindspots. Inactivity alerts are private to me as the lead — nothing is posted publicly.`;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
@@ -152,9 +151,7 @@ export default function CreateRoom() {
 
         {/* What ShipMate Reads Privacy Box */}
         <div className="mb-6 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 flex items-start space-x-3 shadow-sm dark:shadow-none">
-          <div className="p-1.5 bg-emerald-50 dark:bg-emerald-500/10 rounded-lg text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5">
-            <Shield className="w-4 h-4" />
-          </div>
+          <Shield className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
           <div>
             <h2 className="font-semibold text-slate-900 dark:text-slate-200">What ShipMate Reads & Privacy Guarantee</h2>
             <p className="text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
@@ -361,6 +358,7 @@ export default function CreateRoom() {
                       </label>
                       <input
                         id={`figma-handle-${idx}`}
+                        aria-label={`Teammate ${idx + 1} Figma handle`}
                         type="text"
                         value={teammate.figmaHandle}
                         onChange={(e) => handleTeammateChange(idx, 'figmaHandle', e.target.value)}
@@ -379,7 +377,7 @@ export default function CreateRoom() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold text-sm transition flex items-center justify-center space-x-2 shadow-lg shadow-emerald-500/20 min-h-[48px]"
+              className="w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold text-sm transition-colors flex items-center justify-center space-x-2 shadow-sm min-h-[48px]"
             >
               <span>{isSubmitting ? 'Verifying & Initializing...' : 'Launch Sprint Monitor'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -390,7 +388,7 @@ export default function CreateRoom() {
 
       {/* One-Time Lead Key Modal after creation */}
       {createdRoomInfo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/85 backdrop-blur-md animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/85 backdrop-blur-md">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
             <div className="flex items-center space-x-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="p-2 bg-emerald-50 dark:bg-emerald-500/20 rounded-xl text-emerald-600 dark:text-emerald-400">
@@ -403,7 +401,7 @@ export default function CreateRoom() {
             </div>
 
             <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs space-y-2">
-              <span className="font-bold block text-amber-900 dark:text-amber-300">⚠️ IMPORTANT PRIVACY RULE:</span>
+              <span className="font-bold block text-amber-900 dark:text-amber-300">Important Privacy Rule:</span>
               <p>
                 Save your lead link — it is the <strong>only way back into this room</strong>. Do NOT post this link in your team group or public chat.
               </p>

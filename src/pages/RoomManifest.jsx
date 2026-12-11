@@ -15,7 +15,6 @@ import {
   ArrowLeft,
   Clock,
   Layers,
-  Sparkles,
   HelpCircle,
 } from 'lucide-react';
 import { getStoredLeadKey, getRoomActivity } from '../services/api';
@@ -82,7 +81,7 @@ export default function RoomManifest() {
     const nowStr = new Date().toLocaleString();
     const verifiedCount = members.filter((m) => m.manifestBadge === 'Verified Contributor').length;
 
-    let md = `# 🚢 ShipMate — Verified Proof-of-Ship Manifest\n\n`;
+    let md = `# ShipMate — Verified Proof-of-Ship Manifest\n\n`;
     md += `**Hackathon:** ${room.hackathon_name}\n`;
     md += `**Repository:** ${room.github_repo_url}\n`;
     if (room.figma_url) {
@@ -92,9 +91,9 @@ export default function RoomManifest() {
     md += `**Total Verified Commits:** ${totalCommits}\n`;
     md += `**Active Contributors:** ${verifiedCount} / ${members.length}\n`;
     if (dataFreshness?.stale) {
-      md += `\n> ⚠️ Note: Data as of ${new Date(dataFreshness.fetchedAt).toLocaleString()} (Upstream warning: ${dataFreshness.error})\n`;
+      md += `\n> Note: Data as of ${new Date(dataFreshness.fetchedAt).toLocaleString()} (Upstream warning: ${dataFreshness.error})\n`;
     }
-    md += `\n## 👥 Contributor Verification Breakdown\n\n`;
+    md += `\n## Contributor Verification Breakdown\n\n`;
     md += `| Contributor | Role | Commits (+/- lines) | PRs / Reviews | Figma Activity | Verification Badge | Triage Status |\n`;
     md += `| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n`;
 
@@ -108,7 +107,7 @@ export default function RoomManifest() {
     });
 
     if (triageEvents.length > 0) {
-      md += `\n## 📋 Triage Decisions Audit Log\n\n`;
+      md += `\n## Triage Decisions Audit Log\n\n`;
       md += `| Timestamp | Contributor | Action | Note |\n`;
       md += `| :--- | :--- | :--- | :--- |\n`;
       triageEvents.forEach((ev) => {
@@ -136,9 +135,8 @@ export default function RoomManifest() {
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
         <Navbar />
         <div className="flex-1 flex items-center justify-center">
-          <div className="flex items-center space-x-2 text-slate-500 dark:text-slate-400 text-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping" />
-            <span>Compiling Proof-of-Ship Manifest...</span>
+          <div className="text-slate-500 dark:text-slate-400 text-sm">
+            Compiling Proof-of-Ship Manifest...
           </div>
         </div>
       </div>
@@ -183,7 +181,7 @@ export default function RoomManifest() {
 
             <button
               onClick={handlePrint}
-              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 text-xs font-bold transition flex items-center space-x-2 shadow-lg shadow-emerald-500/20 min-h-[44px]"
+              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 text-xs font-bold transition-colors flex items-center space-x-2 shadow-sm min-h-[44px]"
             >
               <Printer className="w-4 h-4" />
               <span>Print / Save as PDF</span>
@@ -222,7 +220,7 @@ export default function RoomManifest() {
             </div>
 
             <div className="text-left sm:text-right sm:self-end">
-              <span className="text-[11px] uppercase tracking-wider text-slate-500 print:text-slate-600 block">
+              <span className="text-[11px] font-medium text-slate-500 print:text-slate-600 block">
                 Verification Grade
               </span>
               <span className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400 print:text-emerald-700">

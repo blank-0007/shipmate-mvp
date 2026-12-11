@@ -10,7 +10,6 @@ import {
   Clock,
   ShieldAlert,
   UserCheck,
-  Sparkles,
   Key,
   Shield,
   Layers,
@@ -141,9 +140,7 @@ export default function RoomDashboard() {
         <Navbar />
         <div className="flex-1 max-w-md mx-auto w-full px-4 flex items-center justify-center py-10">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center space-y-4 shadow-xl dark:shadow-2xl">
-            <div className="w-12 h-12 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mx-auto">
-              <Key className="w-6 h-6" />
-            </div>
+            <Key className="w-6 h-6 text-amber-600 dark:text-amber-400 mx-auto" />
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">Lead Access Key Required</h2>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               This lead link is invalid or incomplete. Telemetry and inactivity alerts are private to the team lead. If you created this room, enter your 64-character Lead Key or open your full bookmark URL containing <span className="font-mono text-emerald-600 dark:text-emerald-400">#k=...</span>
@@ -275,7 +272,7 @@ export default function RoomDashboard() {
 
             <Link
               to={`/room/${room?.id}/manifest${hash}`}
-              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 text-xs font-bold transition flex items-center space-x-1.5 shadow-sm shadow-emerald-500/20 min-h-[44px]"
+              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 text-xs font-bold transition-colors flex items-center space-x-1.5 shadow-sm min-h-[44px]"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Proof-of-Ship Manifest</span>

@@ -61,9 +61,9 @@ export default function MemberCard({ member, onOpenTriage }) {
 
   return (
     <div
-      className={`rounded-xl border p-4 sm:p-5 flex flex-col justify-between transition-all shadow-sm dark:shadow-md ${
+      className={`rounded-xl border p-4 sm:p-5 flex flex-col justify-between transition-colors shadow-sm dark:shadow-md ${
         member.needsDecision
-          ? 'bg-gradient-to-b from-amber-50 to-white border-amber-300 ring-1 ring-amber-300/60 dark:from-amber-950/20 dark:to-slate-900 dark:border-amber-500/40 dark:ring-amber-500/30'
+          ? 'bg-amber-50/60 border-amber-300 ring-1 ring-amber-300/60 dark:bg-amber-950/15 dark:border-amber-500/40 dark:ring-amber-500/30'
           : member.isCut
           ? 'bg-slate-50 border-slate-200 dark:bg-slate-900/50 dark:border-slate-800'
           : 'bg-white border-slate-200 hover:border-slate-300 dark:bg-slate-900/80 dark:border-slate-800 dark:hover:border-slate-700'
@@ -91,10 +91,10 @@ export default function MemberCard({ member, onOpenTriage }) {
                 <span
                   className={`w-2.5 h-2.5 rounded-full ${
                     member.needsDecision
-                      ? 'bg-amber-400 animate-ping'
+                      ? 'bg-amber-500'
                       : member.qualifyingCount > 0
-                      ? 'bg-emerald-400'
-                      : 'bg-slate-500'
+                      ? 'bg-emerald-500'
+                      : 'bg-slate-400'
                   }`}
                 />
               </span>
@@ -179,7 +179,7 @@ export default function MemberCard({ member, onOpenTriage }) {
 
           {/* Latest commit or activity */}
           <div className="mt-3">
-            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">
               Latest Qualifying Work
             </span>
             {member.latestCommit ? (
